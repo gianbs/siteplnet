@@ -18,7 +18,7 @@ Edite pelo próprio GitHub (abra o arquivo e clique no lápis). Ao salvar na `ma
 
 **Instagram.** Salve a imagem quadrada do post em `src/assets/instagram/` e coloque o item novo no topo da lista. Aparecem os seis primeiros.
 
-**Planos.** Use velocidades múltiplas de 25 Mega, porque cada quadrado do gráfico vale 25.
+**Planos.** Em `usos`, o primeiro item de cada par é o nome de um ícone da pasta `src/icones/`. O tempo de download e o seletor da abertura são calculados sozinhos.
 
 ## Publicar
 
@@ -32,7 +32,7 @@ Edite pelo próprio GitHub (abra o arquivo e clique no lápis). Ao salvar na `ma
 2. Informe o mesmo domínio em Settings > Pages > Custom domain. No Registro.br, crie um CNAME de `www` para `gianbs.github.io`.
 3. Cadastre o site no [Google Search Console](https://search.google.com/search-console), cole o código em `google_verificacao` e envie `sitemap.xml`.
 4. Crie o [Perfil da Empresa no Google](https://business.google.com) com o mesmo nome, telefone e endereço do site, e peça avaliações aos clientes. É o que mais pesa em buscas como "internet em [cidade]".
-5. Preencha `cidades`. O nome delas entra no título, na descrição e nos dados que o Google lê.
+5. Preencha a `rua` em `endereco`, se houver loja. Os nomes em `cidades` entram no título, na descrição e nos dados que o Google lê.
 
 ## Rodar no computador
 
@@ -44,4 +44,4 @@ Abre em http://localhost:8080. Precisa de Node 20 ou mais novo e Python 3.
 
 ## Créditos
 
-Fotos do Unsplash. Fontes Besley e Hanken Grotesk, licença OFL.
+Fotos do Unsplash. Fonte Red Hat (Display e Text), licença OFL. Ícones Lucide, licença ISC.

@@ -24,7 +24,9 @@ const zap = (msg) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(m
 const insta = `https://www.instagram.com/${site.instagram}/`;
 const menorPreco = Math.min(...planos.map((p) => p.preco));
 const velocidades = listar(planos.map((p) => p.mega));
-const onde = site.cidades.length ? `em ${listar(site.cidades)}` : `no ${site.regiao}`;
+const cidade = site.cidades[0];
+const onde = `em ${listar(site.cidades)}`;
+const ondeCompleto = `${onde}${site.zona_rural ? ', na cidade e na zona rural' : ''}`;
 const frasePlanos = `Os planos de fibra óptica são ${listar(planos.map((p) => `${p.mega} Mega por R$ ${reais(p.preco)} ao mês`))}.`;
 
 const duvidas = json('duvidas').map((d) => ({
@@ -36,7 +38,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 const fimDe = (p) => p.sai_do_ar || p.valida_ate || '';
 const promosNoAr = promocoes.filter((p) => !fimDe(p) || fimDe(p) >= hoje);
 
-const icone = (n) => texto(`src/assets/icone-${n}.svg`).replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg class="icone" aria-hidden="true" focusable="false" ').replace(' role="img"', '');
+const icone = (n) => texto(`src/icones/${n}.svg`).replace(/<!--.*?-->|<title>.*?<\/title>/gs, '').replace(/<svg[^>]*?(viewBox="[^"]+")[^>]*>/s, (_, v) => `<svg class="icone${['whatsapp', 'instagram'].includes(n) ? ' cheio' : ''}" ${v} aria-hidden="true" focusable="false">`).replace(/\s*\n\s*/g, '');
 const ZAP = icone('whatsapp');
 const IG = icone('instagram');
 
@@ -44,58 +46,51 @@ const foto = (nome, alt, sizes, extra = 'loading="lazy"') => `<picture>
 <source type="image/avif" srcset="assets/fotos/${nome}-640.avif 640w, assets/fotos/${nome}-1280.avif 1280w" sizes="${sizes}">
 <img src="assets/fotos/${nome}-1280.webp" srcset="assets/fotos/${nome}-640.webp 640w, assets/fotos/${nome}-1280.webp 1280w" sizes="${sizes}" width="1280" height="853" alt="${esc(alt)}" decoding="async" ${extra}></picture>`;
 
-// Mosaico: os quadrados do logo recortam a foto. '.' mostra a foto; as letras cobrem com cor.
-const CORES = { f: 'var(--fundo)', a: 'var(--amarelo)', b: 'var(--branco)', c: 'var(--azul)', r: 'var(--rosa)' };
-function mosaico(linhas, animado = false) {
-  const h = linhas.length, w = linhas[0].length;
-  let fixos = '', moveis = '';
-  linhas.forEach((l, y) => [...l].forEach((ch, x) => {
-    if (ch !== '.') fixos += `<rect x="${x}" y="${y}" width="1.01" height="1.01" fill="${CORES[ch]}"/>`;
-    if (animado) moveis += `<rect class="px px${(x * 7 + y * 5) % 3}" x="${x}" y="${y}" width="1.01" height="1.01" style="animation-delay:${(x + (h - y)) * 42 + ((x * 13 + y * 17) % 5) * 28}ms"/>`;
-  }));
-  return `<svg class="mosaico" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges">${moveis}${fixos}</svg>`;
-}
-const degrau = (classe) => `<svg class="degrau ${classe}" viewBox="0 0 8 3" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h1v1H0zM1 2h1v1H1zM3 3V2h1V1h1v1h1V0h1v1h1v2z"/></svg>`;
+const FILME_GB = 5;
+const tempo = (seg) => `${Math.floor(seg / 60) ? `${Math.floor(seg / 60)} min ` : ''}${seg % 60 ? `${seg % 60} s` : ''}`.trim();
+const pedir = (mega) => zap(`Olá! Quero contratar o plano de ${mega} Mega da PL Net.`);
 
-const htmlPlanos = planos.map((p) => `
-<li class="plano plano-${p.cor}" data-mega="${p.mega}">
-  <div class="parede" aria-hidden="true">${'<span></span>'.repeat(p.mega / 25)}</div>
-  <div class="plano-texto">
-    <p class="combina">Combina com a sua casa</p>
-    <h3>${p.mega} Mega</h3>
-    <p class="preco">R$ ${reais(p.preco)} <span>por mês</span></p>
-    <p class="para">${esc(p.para)}</p>
-    <a class="botao" href="${zap(`Olá! Quero contratar o plano de ${p.mega} Mega da PL Net.`)}">${ZAP}Pedir ${p.mega} Mega</a>
+// Órbita do logo em volta da pessoa: metade atrás, metade na frente
+const orbita = (parte) => `<svg class="orbita orbita-${parte}" viewBox="0 0 800 800" aria-hidden="true"><g transform="rotate(-24 400 430)">
+<path class="aro" pathLength="100" d="${parte === 'tras' ? 'M14 430A386 188 0 0 1 786 430' : 'M786 430A386 188 0 0 1 14 430'}"/>
+<path class="luz" pathLength="100" d="${parte === 'tras' ? 'M14 430A386 188 0 0 1 786 430' : 'M786 430A386 188 0 0 1 14 430'}"/></g>${parte === 'frente' ? `
+<g class="pixels">${[[14, 560, 'c'], [-34, 608, 'b'], [14, 656, 'a'], [-34, 704, 'a'], [62, 608, 'b'], [62, 704, 'b']].map(([x, y, c], i) => `<rect class="${c}" x="${x}" y="${y}" width="49" height="49" style="--i:${i}"/>`).join('')}</g>` : ''}</svg>`;
+
+const planoInicial = planos[Math.floor(planos.length / 2)];
+const htmlEscolha = planos.map((p) => `<label><input type="radio" name="mega" value="${p.mega}" data-preco="${reais(p.preco)}" data-link="${pedir(p.mega)}"${p === planoInicial ? ' checked' : ''}><span>${p.mega}<span class="so-leitor"> Mega</span></span></label>`).join('');
+
+const atalhos = [
+  ['router', 'Contratar internet', 'Quero contratar a internet da PL Net.'],
+  ['map-pin', 'Consultar endereço', 'Quero saber se a PL Net atende o meu endereço.'],
+  ['headset', 'Suporte técnico', 'Sou cliente da PL Net e preciso de suporte.'],
+  ['receipt-text', '2ª via da fatura', 'Sou cliente da PL Net e preciso da 2ª via da fatura.'],
+].map(([i, t, m]) => `<li><a href="${zap(`Olá! ${m}`)}">${icone(i)}<span>${t}</span></a></li>`).join('');
+
+const htmlPlanos = planos.map((p, i) => {
+  const seg = Math.round((FILME_GB * 8000) / p.mega);
+  return `
+<li class="plano surge" style="--i:${i}">
+  <h3><strong>${p.mega}</strong> Mega</h3>
+  <p class="preco"><span>R$</span> ${reais(p.preco)} <span>por mês</span></p>
+  <ul class="usos">${p.usos.map(([ic, t]) => `<li>${icone(ic)}${esc(t)}</li>`).join('')}</ul>
+  <div class="corrida" data-seg="${seg}">
+    <p><span>Filme de ${FILME_GB} GB</span> <strong>${tempo(seg)}</strong></p>
+    <div class="trilho"><span></span></div>
   </div>
-</li>`).join('');
+  <a class="botao" href="${pedir(p.mega)}">${ZAP}Pedir ${p.mega} Mega</a>
+</li>`;
+}).join('');
 
-const aparelhos = [
-  ['tv', 'TVs', 'TV', 25, 1], ['celular', 'Celulares', 'celular', 5, 3],
-  ['computador', 'Computadores', 'computador', 10, 1], ['videogame', 'Videogames', 'videogame', 10, 0],
-];
-const htmlAparelhos = aparelhos.map(([id, rotulo, um, mega, n]) => `
-<div class="aparelho" role="group" aria-label="${rotulo}" data-mega="${mega}">
-  <span class="aparelho-nome">${rotulo}</span>
-  <button type="button" data-passo="-1" aria-label="Tirar ${um}">&minus;</button>
-  <output id="n-${id}">${n}</output>
-  <button type="button" data-passo="1" aria-label="Pôr mais ${um}">+</button>
-</div>`).join('');
-
-const htmlPromos = promosNoAr.map((p) => {
+const htmlPromos = promosNoAr.map((p, i) => {
   const [int, cent] = reais(p.preco).split(',');
   return `
-<li class="promo" data-fim="${fimDe(p)}">
-  ${p.imagem ? `<img src="assets/${esc(p.imagem)}" alt="" loading="lazy">` : ''}
-  <div class="promo-texto">
-    <h3>${esc(p.titulo)}</h3>
-    <p>${esc(p.texto)}</p>
-    ${p.valida_ate ? `<p class="validade">Vale até ${dataLonga(p.valida_ate)}.</p>` : ''}
-  </div>
-  <div class="promo-preco">
-    <p class="cifra"><span class="rs">R$</span>${int}<span class="cent">,${cent}</span></p>
-    <p>${esc(p.periodo)}</p>
-    <a class="botao" href="${zap(`Olá! Vi no site a promoção "${p.titulo}" e quero participar.`)}">${ZAP}Quero esta promoção</a>
-  </div>
+<li class="promo surge" data-fim="${fimDe(p)}" style="--i:${i}">
+  ${p.imagem ? `<img src="assets/${esc(p.imagem)}" alt="" loading="lazy">` : `<svg class="promo-pixels" viewBox="0 0 6 5" aria-hidden="true" shape-rendering="crispEdges">${[[5, 0], [4, 0], [5, 1], [3, 1], [5, 2], [4, 2], [5, 3], [2, 0]].map(([x, y], k) => `<rect x="${x}" y="${y}" width="1.01" height="1.01" style="--i:${k}"/>`).join('')}</svg>`}
+  <h3>${esc(p.titulo)}</h3>
+  <p>${esc(p.texto)}</p>
+  <p class="cifra"><span class="rs">R$</span>${int}<span class="cent">,${cent}<small>${esc(p.periodo)}</small></span></p>
+  ${p.valida_ate ? `<p class="validade">Vale até ${dataLonga(p.valida_ate)}.</p>` : ''}
+  <a class="botao" href="${zap(`Olá! Vi no site a promoção "${p.titulo}" e quero participar.`)}">${ZAP}Quero esta promoção</a>
 </li>`;
 }).join('');
 
@@ -106,20 +101,49 @@ const htmlPosts = posts.slice(0, 6).map((p) => `
   <time datetime="${p.data}">${dataLonga(p.data)}</time>
 </a></li>`).join('');
 
-const titulo = `${site.nome}: internet fibra óptica ${onde}`;
-const descricao = `Internet fibra óptica ${onde} a partir de R$ ${reais(menorPreco)} por mês. Planos de ${velocidades} Mega. Contrate pelo WhatsApp ${site.whatsapp_visivel}.`;
+// Paisagem: casas de platibanda na cidade, poste a poste até o sítio
+function paisagem() {
+  const chao = 500;
+  const janela = (x, y, w = 26, h = 34) => `<rect class="janela" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  const casa = (x, w, h, cor, alto = 1) => {
+    const y = chao - h, d = w / 6;
+    return `<path fill="${cor}" d="M${x} ${chao}V${y}h${d}v${-14 * alto}h${d}v${-14 * alto}h${2 * d}v${14 * alto}h${d}v${14 * alto}h${d}V${chao}z"/><rect fill="#15131a" x="${x + w / 2 - 15}" y="${chao - 58}" width="30" height="58"/>${janela(x + 14, y + 28)}${janela(x + w - 40, y + 28)}`;
+  };
+  const cacto = (x, k = 1) => `<g transform="translate(${x} ${chao}) scale(${k})" fill="none" stroke="#0b7a53" stroke-width="16" stroke-linecap="round"><path d="M0 0V-120M0 -50h-30v-42M0 -36h30v-56"/></g>`;
+  const carnauba = (x, h) => `<path d="M${x} ${chao}V${chao - h}" stroke="#7a4a21" stroke-width="10"/><g stroke="#0b7a53" stroke-width="9" stroke-linecap="round" fill="none">${[-80, -45, -10, 25, 60, 95, -115].map((a) => `<path d="M${x} ${chao - h}l${(Math.sin((a * Math.PI) / 180) * 52).toFixed(1)} ${(-Math.cos((a * Math.PI) / 180) * 52).toFixed(1)}"/>`).join('')}</g>`;
+  const xs = [70, 330, 590, 850, 1110, 1370, 1630], topo = 268;
+  const postes = xs.map((x) => `<path d="M${x} ${chao}V${topo - 14}M${x - 26} ${topo}h52" stroke="#5b5563" stroke-width="9" stroke-linecap="round"/>`).join('');
+  const fio = `M${xs[0]} ${topo}${xs.slice(1).map((x, i) => `Q${(x + xs[i]) / 2} ${topo + 52} ${x} ${topo}`).join('')}Q1730 330 1782 372`;
+  return `<svg class="paisagem" viewBox="0 0 2000 620" role="img" aria-label="Ilustração: a fibra sai das casas da cidade e chega a uma casa de sítio">
+<rect width="2000" height="620" fill="#c9ecf9"/><circle cx="1500" cy="130" r="62" fill="#f2da00"/>
+<path fill="#8fd3ec" d="M0 500V380l240-70 210 60 260-120 240 110 230-150 250 130 270-120 300 130v150z"/>
+<path fill="#4db7dd" d="M700 500l210-90 220 40 260-110 240 80 370-60v140z"/>
+<rect y="${chao}" width="2000" height="120" fill="#f5c451"/><path fill="#dfa52f" d="M0 548h2000v28H0z"/>
+<g><path fill="#fff" d="M392 500V300l52-62 52 62v200z"/><path d="M444 238v-46M428 208h32" stroke="#15131a" stroke-width="7"/><rect fill="#15131a" x="428" y="430" width="32" height="70"/><circle class="janela" cx="444" cy="336" r="17"/></g>
+${casa(110, 150, 150, '#f5008b')}${casa(262, 120, 118, '#fff')}${casa(506, 140, 160, '#0097d1')}${casa(650, 126, 122, '#ff2d35')}${casa(792, 130, 136, '#fff')}
+${cacto(1010)}${carnauba(1200, 190)}${carnauba(1262, 140)}${cacto(1330, .7)}
+${postes}
+<g stroke="#5b5563" stroke-width="7"><path d="M1470 500l26-190 26 190M1480 430h32M1487 378h18" fill="none"/></g>
+<g class="catavento" fill="#fff" stroke="#5b5563" stroke-width="3">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a} 1496 304)" d="M1496 304l-9-46h18z"/>`).join('')}</g>
+<g class="sitio"><path fill="#fff" d="M1740 500V392h210v108z"/><path fill="#c4421a" d="M1712 396l62-74h142l62 74z"/><rect fill="#15131a" x="1828" y="430" width="34" height="70"/>${janela(1764, 420, 40, 40)}${janela(1888, 420, 40, 40)}
+<g class="ondas" fill="none" stroke="#f5008b" stroke-width="11" stroke-linecap="round"><path d="M1821 290a34 34 0 0 1 48 0"/><path d="M1797 266a68 68 0 0 1 96 0"/><path d="M1773 242a102 102 0 0 1 144 0"/></g></g>
+${cacto(1690, .55)}
+<path class="fio-base" d="${fio}"/><path class="fio" pathLength="1" d="${fio}"/><path class="fio-luz" pathLength="100" d="${fio}"/>
+</svg>`;
+}
+
+const titulo = `Internet fibra óptica ${onde} ${site.endereco.uf} | ${site.nome}`;
+const descricao = `Internet fibra óptica ${ondeCompleto}, a partir de R$ ${reais(menorPreco)} por mês. Planos de ${velocidades} Mega. Peça pelo WhatsApp ${site.whatsapp_visivel}.`;
 
 const e = site.endereco;
 const temEndereco = Boolean(e.rua && e.cidade);
-const area = site.cidades.length
-  ? site.cidades.map((c) => ({ '@type': 'City', name: c, containedInPlace: { '@type': 'State', name: 'Ceará' } }))
-  : { '@type': 'State', name: 'Ceará' };
+const area = site.cidades.map((c) => ({ '@type': 'City', name: c, containedInPlace: { '@type': 'State', name: 'Ceará' } }));
 const dados = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': temEndereco ? 'LocalBusiness' : 'Organization', '@id': `${url}/#empresa`,
-      name: site.nome, alternateName: site.nome_curto, url: `${url}/`, logo: `${url}/assets/icone-512.png`, image: `${url}/assets/compartilhar.png`,
+      name: site.nome, alternateName: site.nome_curto, url: `${url}/`, logo: `${url}/assets/icone-512.png`, image: `${url}/assets/compartilhar.jpg`,
       telephone: `+${site.whatsapp}`, sameAs: [insta], areaServed: area,
       contactPoint: { '@type': 'ContactPoint', telephone: `+${site.whatsapp}`, contactType: 'customer service', availableLanguage: 'pt-BR' },
       ...(temEndereco && { address: { '@type': 'PostalAddress', streetAddress: e.rua, addressLocality: e.cidade, addressRegion: e.uf, postalCode: e.cep, addressCountry: 'BR' } }),
@@ -138,7 +162,7 @@ const cabeca = (t, d, indexar) => `<meta charset="utf-8">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}">
 <meta name="robots" content="${indexar ? 'index, follow, max-image-preview:large' : 'noindex'}">
-<meta name="theme-color" content="#ffffff">`;
+<meta name="theme-color" content="#e0007f">`;
 
 const pagina = `<!doctype html>
 <html lang="pt-BR">
@@ -152,7 +176,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${url}/">
-<meta property="og:image" content="${url}/assets/compartilhar.png">
+<meta property="og:image" content="${url}/assets/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -160,7 +184,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icone-180.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fontes/besley-italico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script type="application/ld+json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>
 <script src="app.js" defer></script>
@@ -169,74 +193,86 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="largura topo-linha">
-    <a class="marca" href="#inicio" aria-label="${esc(site.nome)}, início"><img src="assets/logo.svg" width="58" height="57" alt=""></a>
-    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="marca" href="#inicio" aria-label="${esc(site.nome)}, início"><img src="assets/logo.svg" width="64" height="63" alt=""></a>
     <nav id="menu" class="menu" aria-label="Principal">
       <a href="#planos">Planos</a>
       <a href="#promocoes">Promoções</a>
+      <a href="#cobertura">Cobertura</a>
       <a href="#instagram">Instagram</a>
       <a href="#suporte">Suporte</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="botao topo-zap" href="${zap('Olá! Vim pelo site da PL Net.')}">${ZAP}${site.whatsapp_visivel}</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">${icone('menu')}${icone('x')}</button>
   </div>
 </header>
 
 <main id="conteudo">
 <section class="abertura" id="inicio">
-  <div class="abertura-texto">
-    <h1>Fibra óptica em casa a partir de R$&nbsp;${reais(menorPreco)} por mês</h1>
-    <p>Planos de ${velocidades} Mega ${onde}. Mande seu endereço e a gente confere se a rede chega até você.</p>
-    <div class="acoes" id="acoes">
-      <a class="botao botao-amarelo" href="${zap('Olá! Quero saber se a PL Net atende o meu endereço.')}">${ZAP}Consultar meu endereço</a>
-      <a class="botao botao-linha" href="#planos">Comparar planos</a>
+  <canvas id="fibras" aria-hidden="true"></canvas>
+  <div class="largura abertura-grade">
+    <div class="abertura-texto">
+      <h1>Internet fibra óptica ${onde}, da cidade ao sítio</h1>
+      <p>Planos a partir de R$&nbsp;${reais(menorPreco)} por mês. Escolha a velocidade e peça pelo WhatsApp.</p>
     </div>
-  </div>
-  <div class="abertura-foto">
-    ${foto('futebol', 'Duas pessoas com controles de videogame jogando futebol na TV da sala', '(min-width: 900px) 50vw, 100vw', 'fetchpriority="high"')}
-    ${mosaico([
-      'ffffcf......', 'fffcf.......', 'ffff........', 'fffb........', 'fbf.....b...',
-      'ffb.........', 'fa..........', 'ffa.........', 'af..........', 'fa..........'], true)}
+    <div class="palco" id="palco">
+      ${orbita('tras')}
+      <picture class="pessoa"><source type="image/avif" srcset="assets/fotos/cliente-560.avif 560w, assets/fotos/cliente-1000.avif 1000w" sizes="(min-width: 900px) 46vw, 90vw"><img src="assets/fotos/cliente-1000.webp" srcset="assets/fotos/cliente-560.webp 560w, assets/fotos/cliente-1000.webp 1000w" sizes="(min-width: 900px) 46vw, 90vw" width="1000" height="962" alt="Mulher sorrindo, de blusa branca e brincos de argola" fetchpriority="high"></picture>
+      ${orbita('frente')}
+    </div>
+    <form class="oferta" id="oferta">
+      <fieldset><legend>Escolha a velocidade em Mega</legend><div class="escolha">${htmlEscolha}</div></fieldset>
+      <div class="oferta-valor" aria-live="polite">
+        <p class="oferta-mega"><span id="of-mega">${planoInicial.mega}</span> <small>Mega</small></p>
+        <p class="oferta-preco"><small>R$</small> <span id="of-preco">${reais(planoInicial.preco)}</span><small>/mês</small></p>
+      </div>
+      <a class="botao botao-amarelo" id="of-link" href="${pedir(planoInicial.mega)}">${ZAP}Contratar pelo WhatsApp</a>
+    </form>
   </div>
 </section>
 
+<nav class="atalhos largura" aria-label="Atendimento rápido"><ul>${atalhos}</ul></nav>
+
 <section class="planos" id="planos">
   <div class="largura">
-    <h2>Quantos Mega a sua casa usa?</h2>
-    <div class="planos-grade">
-      <form class="medidor" id="medidor" aria-label="Aparelhos ligados ao mesmo tempo">
-        <p>Conte o que fica ligado ao mesmo tempo.</p>
-        ${htmlAparelhos}
-        <p class="resultado" id="resultado" role="status"></p>
-        <p class="nota">Cada quadrado vale 25 Mega. Os pretos são o uso da sua casa e os coloridos são a folga. É uma estimativa, com TV em 4K.</p>
-      </form>
-      <ul class="planos-lista">${htmlPlanos}</ul>
+    <div class="cabeca">
+      <h2>Escolha o plano da sua casa</h2>
+      <p>Compare o tempo para baixar um filme em cada velocidade.</p>
+      <button class="botao botao-claro" type="button" id="correr" hidden>${icone('download')}Baixar de novo</button>
     </div>
+    <ul class="planos-lista">${htmlPlanos}</ul>
+    <p class="nota">Tempo calculado com a velocidade total do plano. No Wi-Fi, ele muda com a distância e o aparelho.</p>
   </div>
 </section>
 
 <section class="promocoes" id="promocoes">
-  ${degrau('degrau-amarelo')}
   <div class="largura">
-    <h2>Promoções</h2>
+    <div class="cabeca"><h2>Promoções no ar</h2></div>
     <ul class="promo-lista">${htmlPromos}</ul>
     <p class="sem-promo" id="sem-promo"${promosNoAr.length ? ' hidden' : ''}>Nenhuma promoção no ar agora. Os planos continuam a partir de R$ ${reais(menorPreco)} por mês.</p>
-    <p class="promo-aviso">As próximas também saem no Instagram. <a href="${insta}" target="_blank" rel="noopener">Seguir @${site.instagram}</a></p>
   </div>
+</section>
+
+<section class="cobertura" id="cobertura">
+  <div class="largura cobertura-cabeca">
+    <h2>Da rua principal ao sítio</h2>
+    <div>
+      <p>A PL Net atende ${esc(listar(site.cidades))}${site.zona_rural ? ' e a zona rural do município' : ''}. Mande a sua localização e a equipe confere o seu ponto.</p>
+      <a class="botao" href="${zap('Olá! Quero saber se a PL Net atende o meu endereço. Vou mandar a localização.')}">${icone('map-pin')}Enviar minha localização</a>
+    </div>
+  </div>
+  <div class="cena" id="cena">${paisagem()}</div>
 </section>
 
 <section class="contratar" id="contratar">
   <div class="largura contratar-grade">
-    <div class="contratar-foto">
-      ${foto('tecnico', 'Técnico de capacete e luvas trabalhando em uma caixa de ligação na parede', '(min-width: 900px) 46vw, 100vw')}
-      ${mosaico(['.........ff', '..........f', '...........', '...........', '...........', 'a..........', 'ff.........', 'ffr........'])}
-    </div>
+    <div class="contratar-foto">${foto('tecnico', 'Técnico de capacete e luvas trabalhando em uma caixa de ligação na parede', '(min-width: 900px) 46vw, 100vw')}</div>
     <div>
-      <h2>Do primeiro oi até a internet ligada</h2>
+      <h2>Três passos até a internet ligada</h2>
       <ol class="passos">
-        <li><h3>Mande seu endereço</h3><p>Pode ser a localização do WhatsApp ou o nome da rua com um ponto de referência.</p></li>
-        <li><h3>Receba a resposta</h3><p>A equipe confere se a fibra chega até a sua casa e tira dúvidas sobre os planos.</p></li>
-        <li><h3>Combine a instalação</h3><p>Escolha o plano e acerte o dia da visita pela própria conversa.</p></li>
+        <li class="surge" style="--i:0"><h3>Mande seu endereço</h3><p>Pode ser a localização do WhatsApp ou o nome da rua com um ponto de referência.</p></li>
+        <li class="surge" style="--i:1"><h3>Receba a resposta</h3><p>A equipe confere se a rede chega até a sua casa e tira dúvidas sobre os planos.</p></li>
+        <li class="surge" style="--i:2"><h3>Combine a instalação</h3><p>Escolha o plano e acerte o dia da visita pela própria conversa.</p></li>
       </ol>
     </div>
   </div>
@@ -244,20 +280,22 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
 
 <section class="instagram" id="instagram">
   <div class="largura">
-    <div class="instagram-cabeca">
-      <h2>Posts recentes no Instagram</h2>
-      <a class="botao botao-branco" href="${insta}" target="_blank" rel="noopener">${IG}Abrir @${site.instagram}</a>
+    <div class="perfil">
+      <span class="avatar"><img src="assets/icone-192.png" width="96" height="96" alt="" loading="lazy"></span>
+      <div><h2>Posts recentes</h2><p>@${site.instagram}</p></div>
+      <a class="botao" href="${insta}" target="_blank" rel="noopener">${IG}Seguir no Instagram</a>
+      <div class="setas" hidden><button type="button" data-dir="-1" aria-label="Posts anteriores">${icone('chevron-left')}</button><button type="button" data-dir="1" aria-label="Próximos posts">${icone('chevron-right')}</button></div>
     </div>
-    <ul class="posts">${htmlPosts}</ul>
   </div>
+  <ul class="posts" id="posts" tabindex="0" aria-label="Posts do Instagram">${htmlPosts}</ul>
 </section>
 
 <section class="suporte" id="suporte">
   <div class="largura suporte-grade">
-    <div>
-      <h2>A internet parou? Comece por aqui</h2>
+    <div class="ajuda">
+      <h2>A internet parou?</h2>
       <ol class="passos">
-        <li><h3>Olhe as luzes do aparelho</h3><p>Se a luz marcada como LOS estiver vermelha, o problema está na fibra. Pule os outros passos e chame o suporte.</p></li>
+        <li><h3>Olhe as luzes do aparelho</h3><p>Se a luz marcada como LOS estiver vermelha, o problema está na fibra. Chame o suporte direto.</p></li>
         <li><h3>Desligue da tomada por 30 segundos</h3><p>Ligue de novo e espere uns dois minutos até as luzes firmarem.</p></li>
         <li><h3>Teste perto do roteador</h3><p>Se funcionar de perto e falhar longe, o que está fraco é o sinal do Wi-Fi.</p></li>
       </ol>
@@ -265,33 +303,31 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
     </div>
     <div class="duvidas">
       <h2>Dúvidas frequentes</h2>
-      ${duvidas.map((d) => `<details><summary>${esc(d.pergunta)}</summary><p>${esc(d.resposta)}</p></details>`).join('\n      ')}
+      ${duvidas.map((d) => `<details name="duvida"><summary>${esc(d.pergunta)}</summary><p>${esc(d.resposta)}</p></details>`).join('\n      ')}
     </div>
   </div>
 </section>
 
 <section class="contato" id="contato">
-  ${degrau('degrau-azul')}
   <div class="largura contato-grade">
     <div>
       <h2>Fale com a PL Net</h2>
       <a class="numero" href="${zap('Olá! Vim pelo site da PL Net.')}">${site.whatsapp_visivel}</a>
-      <p>Vendas e suporte atendem pelo WhatsApp neste número.${site.horario ? ` ${esc(site.horario)}` : ''}</p>
-      ${temEndereco ? `<address>${esc(e.rua)}, ${esc(e.cidade)}, ${esc(e.uf)}</address>` : ''}
-      ${site.cidades.length ? `<p>Atendemos ${esc(listar(site.cidades))}.</p>` : ''}
+      <p>Vendas e suporte pelo WhatsApp.${site.horario ? ` ${esc(site.horario)}` : ''}</p>
+      <address>${temEndereco ? `${esc(e.rua)}, ` : ''}${esc(e.cidade)}, ${esc(e.uf)}</address>
       <p><a href="${insta}" target="_blank" rel="noopener">Instagram @${site.instagram}</a></p>
     </div>
     <form class="mensagem" id="mensagem" action="https://wa.me/${site.whatsapp}" method="get" data-zap="${site.whatsapp}" novalidate>
       <fieldset>
         <legend>O que você precisa?</legend>
-        <label><input type="radio" name="assunto" value="Quero contratar a internet" checked> Contratar</label>
-        <label><input type="radio" name="assunto" value="Preciso de suporte"> Suporte</label>
-        <label><input type="radio" name="assunto" value="Quero mudar de plano"> Mudar de plano</label>
-        <label><input type="radio" name="assunto" value="Tenho uma dúvida sobre a fatura"> Fatura</label>
+        <label><input type="radio" name="assunto" value="Quero contratar a internet" checked><span>Contratar</span></label>
+        <label><input type="radio" name="assunto" value="Preciso de suporte"><span>Suporte</span></label>
+        <label><input type="radio" name="assunto" value="Quero mudar de plano"><span>Mudar de plano</span></label>
+        <label><input type="radio" name="assunto" value="Tenho uma dúvida sobre a fatura"><span>Fatura</span></label>
       </fieldset>
       <label for="nome">Seu nome</label>
       <input id="nome" name="nome" autocomplete="name">
-      <label for="local">Cidade, bairro e rua</label>
+      <label for="local">Rua, bairro ou sítio</label>
       <input id="local" name="local" autocomplete="street-address" required aria-describedby="erro-local">
       <p class="erro" id="erro-local" hidden>Escreva onde você mora para a equipe conferir a rede.</p>
       <button class="botao" type="submit">${ZAP}Abrir no WhatsApp</button>
@@ -303,12 +339,12 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
 
 <footer class="rodape">
   <div class="largura rodape-linha">
-    <img src="assets/logo.svg" width="150" height="148" alt="${esc(site.nome)}" loading="lazy">
-    <p>${esc(site.nome)}. Internet fibra óptica ${onde}.${site.cnpj ? `<br>CNPJ ${esc(site.cnpj)}` : ''}</p>
-    <nav aria-label="Rodapé"><a href="#planos">Planos</a><a href="#promocoes">Promoções</a><a href="#suporte">Suporte</a><a href="${insta}" target="_blank" rel="noopener">Instagram</a></nav>
+    <img src="assets/logo.svg" width="120" height="119" alt="${esc(site.nome)}" loading="lazy">
+    <p>${esc(site.nome)}. Internet fibra óptica ${ondeCompleto}.${site.cnpj ? `<br>CNPJ ${esc(site.cnpj)}` : ''}</p>
+    <nav aria-label="Rodapé"><a href="#planos">Planos</a><a href="#promocoes">Promoções</a><a href="#cobertura">Cobertura</a><a href="#suporte">Suporte</a><a href="${insta}" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
-<a class="botao zap-fixo" id="zap-fixo" href="${zap('Olá! Vim pelo site da PL Net.')}" hidden>${ZAP}Chamar no WhatsApp</a>
+<a class="zap-fixo" id="zap-fixo" href="${zap('Olá! Vim pelo site da PL Net.')}" aria-label="Chamar a PL Net no WhatsApp" hidden>${ZAP}</a>
 </body>
 </html>`;
 

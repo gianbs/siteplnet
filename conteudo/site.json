@@ -5,10 +5,17 @@
   "whatsapp": "5588998049566",
   "whatsapp_visivel": "(88) 99804-9566",
   "instagram": "plnettelecom",
-  "regiao": "interior do Ceará",
-  "cidades": [],
-  "endereco": { "rua": "", "cidade": "", "uf": "CE", "cep": "" },
+  "cidades": [
+    "Acopiara"
+  ],
+  "endereco": {
+    "rua": "",
+    "cidade": "Acopiara",
+    "uf": "CE",
+    "cep": ""
+  },
   "horario": "",
   "cnpj": "",
-  "google_verificacao": ""
+  "google_verificacao": "",
+  "zona_rural": true
 }
