@@ -221,7 +221,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
       ${orbita('frente')}
     </div>
     <form class="oferta" id="oferta">
-      <fieldset><legend>Escolha a velocidade em Mega</legend><div class="escolha">${htmlEscolha}</div></fieldset>
+      <fieldset><legend>Escolha a velocidade</legend><div class="escolha">${htmlEscolha}</div></fieldset>
       <div class="oferta-valor" aria-live="polite">
         <p class="oferta-mega"><span id="of-mega">${planoInicial.mega}</span> <small>Mega</small></p>
         <p class="oferta-preco"><small>R$</small> <span id="of-preco">${reais(planoInicial.preco)}</span><small>/mês</small></p>
@@ -238,16 +238,16 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
     <div class="cabeca">
       <h2>Escolha o plano da sua casa</h2>
       <p>Compare o tempo para baixar um filme em cada velocidade.</p>
-      <button class="botao botao-claro" type="button" id="correr" hidden>${icone('download')}Baixar de novo</button>
+      <button class="botao botao-claro" type="button" id="correr" hidden>${icone('download')}Repetir comparação</button>
     </div>
     <ul class="planos-lista">${htmlPlanos}</ul>
-    <p class="nota">Tempo calculado com a velocidade total do plano. No Wi-Fi, ele muda com a distância e o aparelho.</p>
+    <p class="nota">Tempos calculados na velocidade máxima do plano. No Wi-Fi, eles variam com a distância e o aparelho.</p>
   </div>
 </section>
 
 <section class="promocoes" id="promocoes">
   <div class="largura">
-    <div class="cabeca"><h2>Promoções no ar</h2></div>
+    <div class="cabeca"><h2>Promoções</h2></div>
     <ul class="promo-lista">${htmlPromos}</ul>
     <p class="sem-promo" id="sem-promo"${promosNoAr.length ? ' hidden' : ''}>Nenhuma promoção no ar agora. Os planos continuam a partir de R$ ${reais(menorPreco)} por mês.</p>
   </div>
@@ -257,7 +257,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
   <div class="largura cobertura-cabeca">
     <h2>Da rua principal ao sítio</h2>
     <div>
-      <p>A PL Net leva fibra óptica a ${esc(listar(site.cidades))}${site.zona_rural ? ' e à zona rural do município' : ''}. Mande a sua localização e a equipe confere o seu ponto.</p>
+      <p>A PL Net leva fibra óptica a ${esc(listar(site.cidades))}${site.zona_rural ? ' e à zona rural do município' : ''}. Mande a sua localização e a equipe confirma se a rede chega até você.</p>
       <a class="botao" href="${zap('Olá! Quero saber se a PL Net atende o meu endereço. Vou mandar a localização.')}">${icone('map-pin')}Enviar minha localização</a>
     </div>
   </div>

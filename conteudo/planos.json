@@ -1,5 +1,5 @@
 [
   {"mega": 200, "preco": 79.9, "usos": [["smartphone", "Celulares e redes sociais"], ["tv", "Uma TV com filmes e séries"]]},
-  {"mega": 400, "preco": 99.9, "usos": [["users", "Família conectada ao mesmo tempo"], ["tv", "Séries e aulas em mais de uma tela"]]},
-  {"mega": 500, "preco": 119.9, "usos": [["gamepad-2", "Videogame online"], ["laptop", "Trabalho em casa com a casa cheia"]]}
+  {"mega": 400, "preco": 99.9, "usos": [["users", "Família inteira conectada"], ["tv", "Séries e aulas em mais de uma tela"]]},
+  {"mega": 500, "preco": 119.9, "usos": [["gamepad-2", "Videogame online"], ["laptop", "Trabalho e estudo ao mesmo tempo"]]}
 ]

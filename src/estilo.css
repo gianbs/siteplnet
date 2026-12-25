@@ -26,7 +26,7 @@ address { font-style: normal; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 h1, h2, h3 { font-family: var(--titulo); text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 4.6vw, 4.5rem); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
+h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
 h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
 h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 
@@ -66,9 +66,9 @@ h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 /* Abertura */
 .abertura { position: relative; background: var(--rosa-fundo); color: var(--branco); overflow: hidden; }
 #fibras { position: absolute; inset: 0; width: 100%; height: 100%; }
-.abertura-grade { position: relative; display: grid; grid-template: 'texto palco' 1fr 'oferta palco' auto / minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1rem; min-height: min(calc(100svh - 4.75rem), 50rem); }
-.abertura-texto { grid-area: texto; align-self: end; padding-top: 3rem; }
-.abertura-texto p { margin-top: 1.25rem; max-width: 30rem; font-size: 1.2rem; font-weight: 500; }
+.abertura-grade { position: relative; display: grid; grid-template: 'texto palco' 1fr 'oferta palco' auto / minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1rem; min-height: min(calc(100svh - 4.75rem), 50rem, 58vw); }
+.abertura-texto { grid-area: texto; align-self: center; padding-top: clamp(2.25rem, 3.4vw, 3rem); }
+.abertura-texto p { margin-top: 1.25rem; max-width: 30rem; font-size: 1.2rem; line-height: 1.45; font-weight: 500; text-wrap: balance; }
 .palco { grid-area: palco; position: relative; align-self: end; width: min(100%, 47rem); margin-inline: auto; aspect-ratio: 1; --px: 0; --py: 0; }
 .palco > * { position: absolute; }
 .pessoa { left: 8%; right: 11%; bottom: 0; transform: translate(calc(var(--px) * 10px), 0); }
@@ -78,7 +78,7 @@ h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 .aro { stroke: var(--azul); stroke-width: 26; stroke-dasharray: 100 100; }
 .luz { stroke: var(--branco); stroke-width: 8; stroke-dasharray: 9 200; stroke-dashoffset: 10; }
 .pixels .a { fill: var(--amarelo); } .pixels .b { fill: var(--branco); } .pixels .c { fill: var(--azul); }
-.oferta { grid-area: oferta; width: min(100%, 31rem); margin: 2rem 0 5.5rem; padding: 1.25rem 1.5rem 1.5rem; border-radius: 1.75rem; background: var(--branco); color: var(--preto); }
+.oferta { grid-area: oferta; width: min(100%, 31rem); margin: clamp(1.5rem, 2.2vw, 2rem) 0 5rem; padding: 1.25rem 1.5rem 1.5rem; border-radius: 1.75rem; background: var(--branco); color: var(--preto); }
 .oferta legend { font-weight: 600; margin-bottom: .6rem; }
 .escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; padding: .3rem; border-radius: 99px; background: var(--claro); }
 .escolha label { position: relative; cursor: pointer; }
@@ -92,6 +92,7 @@ h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 .oferta-preco { font-size: clamp(1.9rem, 3vw, 2.5rem); }
 .oferta small { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; }
 .oferta .botao { width: 100%; }
+@media (min-width: 900px) and (max-width: 1000px) { .oferta-valor { flex-wrap: nowrap; column-gap: .5rem; } .oferta-mega { font-size: 3.1rem; } .oferta-preco { font-size: 1.75rem; white-space: nowrap; } .oferta small { font-size: .95rem; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .aro { animation: desenhar .7s .25s cubic-bezier(.5, 0, .7, 1) backwards; }
