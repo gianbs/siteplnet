@@ -217,7 +217,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
     </div>
     <div class="palco" id="palco">
       ${orbita('tras')}
-      <picture class="pessoa"><source type="image/avif" srcset="assets/fotos/cliente-560.avif 560w, assets/fotos/cliente-1000.avif 1000w" sizes="(min-width: 900px) 46vw, 90vw"><img src="assets/fotos/cliente-1000.webp" srcset="assets/fotos/cliente-560.webp 560w, assets/fotos/cliente-1000.webp 1000w" sizes="(min-width: 900px) 46vw, 90vw" width="1000" height="962" alt="Mulher sorrindo, de blusa branca e brincos de argola" fetchpriority="high"></picture>
+      <picture class="pessoa"><source type="image/avif" srcset="assets/fotos/cliente-celular-560.avif 560w, assets/fotos/cliente-celular-1000.avif 1000w" sizes="(min-width: 900px) 40vw, 82vw"><img src="assets/fotos/cliente-celular-1000.webp" srcset="assets/fotos/cliente-celular-560.webp 560w, assets/fotos/cliente-celular-1000.webp 1000w" sizes="(min-width: 900px) 40vw, 82vw" width="1000" height="1160" alt="Mulher de óculos e camiseta verde, animada, usando o celular" fetchpriority="high"></picture>
       ${orbita('frente')}
     </div>
     <form class="oferta" id="oferta">

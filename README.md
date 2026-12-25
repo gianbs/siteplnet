@@ -44,4 +44,4 @@ Abre em http://localhost:8080. Precisa de Node 20 ou mais novo e Python 3.
 
 ## Créditos
 
-Fotos do Unsplash. Fonte Red Hat (Display e Text), licença OFL. Ícones Lucide, licença ISC.
+Fotos do Pexels (abertura, por Tessy Agbonome) e do Unsplash. Fonte Red Hat (Display e Text), licença OFL. Ícones Lucide, licença ISC.
