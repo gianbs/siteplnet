@@ -1,0 +1,7 @@
+[
+  { "pergunta": "Como sei se a PL Net atende a minha rua?", "resposta": "Mande o endereço ou a localização pelo WhatsApp {whatsapp}. A equipe confere se a fibra chega até você e responde por lá." },
+  { "pergunta": "Quanto custa a internet da PL Net?", "resposta": "{planos}" },
+  { "pergunta": "Qual plano combina com a minha casa?", "resposta": "Depende de quantos aparelhos ficam ligados ao mesmo tempo. Uma TV em 4K usa perto de 25 Mega, um computador em chamada de vídeo usa perto de 10 e um celular, perto de 5. Some tudo e escolha um plano com folga." },
+  { "pergunta": "Por que o Wi-Fi mostra menos Mega do que o plano?", "resposta": "O sinal perde força com distância e paredes, e aparelhos antigos alcançam velocidades menores. Para medir a velocidade do plano, faça o teste com um cabo ligado direto ao roteador." },
+  { "pergunta": "Qual a diferença entre as redes 2.4 GHz e 5 GHz?", "resposta": "A rede 2.4 GHz vai mais longe e atravessa melhor as paredes. A 5 GHz é mais rápida, mas funciona bem só perto do roteador. Use a 5 GHz na TV e no videogame se eles estiverem próximos." }
+]

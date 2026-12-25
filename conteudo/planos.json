@@ -1,0 +1,5 @@
+[
+  { "mega": 200, "preco": 79.90, "cor": "amarelo", "para": "Celulares, redes sociais e uma TV ligada." },
+  { "mega": 400, "preco": 99.90, "cor": "rosa", "para": "Família inteira conectada, com séries e aulas ao mesmo tempo." },
+  { "mega": 500, "preco": 119.90, "cor": "azul", "para": "Casa cheia, videogame online e trabalho em casa." }
+]
