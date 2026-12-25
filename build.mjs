@@ -257,7 +257,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
   <div class="largura cobertura-cabeca">
     <h2>Da rua principal ao sítio</h2>
     <div>
-      <p>A PL Net atende ${esc(listar(site.cidades))}${site.zona_rural ? ' e a zona rural do município' : ''}. Mande a sua localização e a equipe confere o seu ponto.</p>
+      <p>A PL Net leva fibra óptica a ${esc(listar(site.cidades))}${site.zona_rural ? ' e à zona rural do município' : ''}. Mande a sua localização e a equipe confere o seu ponto.</p>
       <a class="botao" href="${zap('Olá! Quero saber se a PL Net atende o meu endereço. Vou mandar a localização.')}">${icone('map-pin')}Enviar minha localização</a>
     </div>
   </div>

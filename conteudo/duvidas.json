@@ -1,7 +1,7 @@
 [
   {
     "pergunta": "A PL Net atende a zona rural de Acopiara?",
-    "resposta": "Sim. A PL Net atende a cidade e a zona rural de Acopiara. Mande a localização do sítio pelo WhatsApp {whatsapp} para a equipe conferir o seu ponto."
+    "resposta": "Sim, com fibra óptica, igual na cidade. Mande a localização do sítio pelo WhatsApp {whatsapp} para a equipe conferir o seu ponto."
   },
   {
     "pergunta": "Como sei se a PL Net atende a minha rua?",
@@ -22,5 +22,9 @@
   {
     "pergunta": "Qual a diferença entre as redes 2.4 GHz e 5 GHz?",
     "resposta": "A rede 2.4 GHz vai mais longe e atravessa melhor as paredes. A 5 GHz é mais rápida, mas funciona bem só perto do roteador. Use a 5 GHz na TV e no videogame se eles estiverem próximos."
+  },
+  {
+    "pergunta": "Como peço a 2ª via da fatura?",
+    "resposta": "Peça pelo WhatsApp {whatsapp}. Informe o nome do titular para a equipe localizar o seu cadastro."
   }
 ]
