@@ -163,6 +163,17 @@ h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 .sem-promo { font-size: 1.3rem; max-width: 34rem; }
 @media (prefers-reduced-motion: no-preference) { .promo-pixels rect { animation: piscar 4s calc(var(--i) * 330ms) steps(1) infinite; } }
 
+/* Vantagens */
+.vantagens { padding-block: var(--respiro); background: #fdeaf4; }
+.vantagens h2 { text-align: center; }
+.vantagens-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); margin-top: clamp(1.75rem, 4vw, 3.25rem); }
+.vantagens-lista li { padding: clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.25rem, 2.2vw, 2.25rem); border-radius: 1.75rem; background: var(--branco); text-align: center; }
+.selo { position: relative; display: grid; place-items: center; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.4rem; border-radius: 50%; background: var(--rosa-fundo); color: var(--branco); }
+.selo .icone { width: 2.4rem; height: 2.4rem; stroke-width: 1.75; }
+.selo::after { content: ''; position: absolute; right: .1rem; top: .1rem; width: .8rem; height: .8rem; background: var(--azul); box-shadow: .8rem -.8rem 0 var(--amarelo); }
+.vantagens-lista h3 { font-size: 1.35rem; line-height: 1.2; }
+.vantagens-lista p { max-width: 22rem; margin: .5rem auto 0; color: var(--cinza); text-wrap: balance; }
+
 /* Cobertura */
 .cobertura { background: #c9ecf9; padding-top: var(--respiro); overflow: hidden; }
 .cobertura-cabeca { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 4rem; align-items: start; }
@@ -220,7 +231,7 @@ h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 /* Suporte */
 .suporte-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .ajuda { padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: 1.75rem; background: var(--preto); color: var(--branco); }
-.ajuda .botao { margin-top: 2rem; }
+.ajuda .botao { margin-top: 2rem; } .horario { margin-top: .9rem; font-weight: 500; }
 .ajuda :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
 .duvidas h2 { margin-bottom: 1rem; }
 details { border-bottom: 2px solid var(--linha); interpolate-size: allow-keywords; }
@@ -279,7 +290,12 @@ details p { padding-bottom: 1.25rem; max-width: 38rem; }
   .atalhos a { flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1.1rem 1.25rem; }
   .planos-lista, .cobertura-cabeca, .contratar-grade, .suporte-grade, .contato-grade { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 641px) and (max-width: 899px) { .vantagens-lista { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) {
+  .vantagens h2 { text-align: left; } .vantagens-lista { grid-template-columns: 1fr; gap: .75rem; }
+  .vantagens-lista li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-content: center; padding: 1.25rem; border-radius: 1.25rem; text-align: left; }
+  .selo { grid-row: 1 / 3; align-self: center; width: 3.75rem; height: 3.75rem; margin: 0; } .selo .icone { width: 1.75rem; height: 1.75rem; } .selo::after { width: .5rem; height: .5rem; box-shadow: .5rem -.5rem 0 var(--amarelo); }
+  .vantagens-lista h3 { align-self: end; font-size: 1.2rem; } .vantagens-lista p { margin: .2rem 0 0; text-wrap: pretty; }
   .topo-zap { display: none; } .topo-linha { min-height: 4.25rem; } .marca img { width: 3.6rem; }
   .cabeca { grid-template-columns: 1fr; margin-bottom: 1.75rem; } .cabeca .botao { grid-area: auto; justify-self: start; }
   .perfil .botao { order: 4; width: 100%; } .setas { display: none; } .avatar img { width: 3.6rem; }

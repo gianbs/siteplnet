@@ -11,12 +11,15 @@ Edite pelo próprio GitHub (abra o arquivo e clique no lápis). Ao salvar na `ma
 | WhatsApp, cidades, endereço, horário, CNPJ, domínio | `conteudo/site.json` |
 | Planos e preços | `conteudo/planos.json` |
 | Promoções | `conteudo/promocoes.json` |
+| Por que escolher a PL Net (cards) | `conteudo/vantagens.json` |
 | Posts do Instagram | `conteudo/instagram.json` |
 | Dúvidas frequentes | `conteudo/duvidas.json` |
 
 **Promoções.** `valida_ate` aparece no site e tira a promoção do ar depois da data. `sai_do_ar` só tira do ar, sem mostrar a data. Use o formato `2027-01-31`. Para pôr uma foto, salve em `src/assets/` e acrescente `"imagem": "nome.webp"`. Se não houver promoção, a seção avisa e mostra o menor preço.
 
 **Instagram.** Salve a imagem quadrada do post em `src/assets/instagram/` e coloque o item novo no topo da lista. Aparecem os seis primeiros.
+
+**Horário.** Escreva em `site.json` como `"das 7h às 20h"`. Ele aparece no card de suporte, na ajuda e no contato.
 
 **Planos.** Em `usos`, o primeiro item de cada par é o nome de um ícone da pasta `src/icones/`. O tempo de download e o seletor da abertura são calculados sozinhos.
 

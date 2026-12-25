@@ -94,6 +94,11 @@ const htmlPromos = promosNoAr.map((p, i) => {
 </li>`;
 }).join('');
 
+const htmlVantagens = json('vantagens').map((v, i) => {
+  const preencher = (s) => esc(s.replace('{horario}', site.horario).replace('{velocidades}', velocidades).trim());
+  return `<li class="surge" style="--i:${i % 3}"><span class="selo">${icone(v.icone)}</span><h3>${preencher(v.titulo)}</h3><p>${preencher(v.texto)}</p></li>`;
+}).join('');
+
 const htmlPosts = posts.slice(0, 6).map((p) => `
 <li><a href="${esc(p.link)}" target="_blank" rel="noopener">
   <img src="assets/instagram/${esc(p.imagem)}" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -253,6 +258,13 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
   </div>
 </section>
 
+<section class="vantagens" id="vantagens">
+  <div class="largura">
+    <h2>Por que escolher a ${esc(site.nome_curto)}?</h2>
+    <ul class="vantagens-lista">${htmlVantagens}</ul>
+  </div>
+</section>
+
 <section class="cobertura" id="cobertura">
   <div class="largura cobertura-cabeca">
     <h2>Da rua principal ao sítio</h2>
@@ -300,6 +312,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
         <li><h3>Teste perto do roteador</h3><p>Se funcionar de perto e falhar longe, o que está fraco é o sinal do Wi-Fi.</p></li>
       </ol>
       <a class="botao" href="${zap('Olá! Sou cliente da PL Net e preciso de suporte. Já reiniciei o aparelho.')}">${ZAP}Chamar o suporte</a>
+      ${site.horario ? `<p class="horario">Atendimento ${esc(site.horario)}.</p>` : ''}
     </div>
     <div class="duvidas">
       <h2>Dúvidas frequentes</h2>
@@ -313,7 +326,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
     <div>
       <h2>Fale com a PL Net</h2>
       <a class="numero" href="${zap('Olá! Vim pelo site da PL Net.')}">${site.whatsapp_visivel}</a>
-      <p>Vendas e suporte pelo WhatsApp.${site.horario ? ` ${esc(site.horario)}` : ''}</p>
+      <p>Vendas e suporte pelo WhatsApp.${site.horario ? ` Suporte ${esc(site.horario)}.` : ''}</p>
       <address>${temEndereco ? `${esc(e.rua)}, ` : ''}${esc(e.cidade)}, ${esc(e.uf)}</address>
       <p><a href="${insta}" target="_blank" rel="noopener">Instagram @${site.instagram}</a></p>
     </div>

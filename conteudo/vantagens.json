@@ -1,0 +1,8 @@
+[
+  {"icone": "wrench", "titulo": "Instalação grátis", "texto": "A equipe leva a fibra até a sua casa e deixa a internet funcionando, sem taxa."},
+  {"icone": "router", "titulo": "Roteador incluso", "texto": "O aparelho de Wi-Fi vem junto em todos os planos."},
+  {"icone": "calendar-check", "titulo": "Escolha o vencimento", "texto": "Você define o melhor dia do mês para pagar a fatura."},
+  {"icone": "headset", "titulo": "Suporte {horario}", "texto": "Chame pelo WhatsApp e fale com a equipe da PL Net em Acopiara."},
+  {"icone": "cable", "titulo": "Fibra até a sua casa", "texto": "A conexão chega por fibra óptica na cidade e na zona rural."},
+  {"icone": "wifi", "titulo": "Wi-Fi para vários aparelhos", "texto": "Planos de {velocidades} Mega para ligar celular, TV e videogame ao mesmo tempo."}
+]
