@@ -284,7 +284,7 @@ ${site.google_verificacao ? `<meta name="google-site-verification" content="${es
       <ol class="passos">
         <li class="surge" style="--i:0"><h3>Mande seu endereço</h3><p>Pode ser a localização do WhatsApp ou o nome da rua com um ponto de referência.</p></li>
         <li class="surge" style="--i:1"><h3>Receba a resposta</h3><p>A equipe confere se a rede chega até a sua casa e tira dúvidas sobre os planos.</p></li>
-        <li class="surge" style="--i:2"><h3>Combine a instalação</h3><p>Escolha o plano e acerte o dia da visita pela própria conversa.</p></li>
+        <li class="surge" style="--i:2"><h3>Combine a instalação</h3><p>Escolha o plano e acerte a visita pela própria conversa. A instalação é feita em até 48 horas.</p></li>
       </ol>
     </div>
   </div>

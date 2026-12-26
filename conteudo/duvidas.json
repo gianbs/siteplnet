@@ -16,6 +16,14 @@
     "resposta": "Depende de quantos aparelhos ficam ligados ao mesmo tempo. Uma TV em 4K usa perto de 25 Mega, um computador em chamada de vídeo usa perto de 10 e um celular, perto de 5. Some tudo e escolha um plano com folga."
   },
   {
+    "pergunta": "Em quanto tempo a internet é instalada?",
+    "resposta": "Em até 48 horas. A instalação é grátis e o roteador está incluso em todos os planos."
+  },
+  {
+    "pergunta": "A PL Net cobra multa de cancelamento?",
+    "resposta": "Não. Se precisar cancelar, você não paga multa."
+  },
+  {
     "pergunta": "Por que o Wi-Fi mostra menos Mega do que o plano?",
     "resposta": "O sinal perde força com distância e paredes, e aparelhos antigos alcançam velocidades menores. Para medir a velocidade do plano, faça o teste com um cabo ligado direto ao roteador."
   },
